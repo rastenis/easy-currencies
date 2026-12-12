@@ -150,6 +150,14 @@ source.
 | `FloatRates`      | [floatrates.com](https://www.floatrates.com/)             | not required |
 | `Frankfurter`     | [frankfurter.dev](https://frankfurter.dev/)               | not required, ECB currencies only |
 
+`AllRatesToday` needs no key either, but is not in the default chain. Naming it
+puts it first, with the three providers above as fallbacks. Like Frankfurter, it
+carries the ECB currencies only.
+
+| Name            | Service                                                                                      | API key      |
+| --------------- | -------------------------------------------------------------------------------------------- | ------------ |
+| `AllRatesToday` | [allratestoday.com](https://allratestoday.com/) (Frankfurter-compatible ECB reference rates) | not required |
+
 The rest need a key from the provider. Naming one puts it first, ahead of the
 keyless providers, which stay on as fallbacks.
 

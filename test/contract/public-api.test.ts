@@ -54,6 +54,7 @@ describe("provider names", () => {
   // Callers pass these as strings, so renaming one is a breaking change that
   // no type signature — and therefore no API report — can catch.
   const NAMES = [
+    "AllRatesToday",
     "AlphaVantage",
     "CurrencyLayer",
     "ExchangeRateAPI",
