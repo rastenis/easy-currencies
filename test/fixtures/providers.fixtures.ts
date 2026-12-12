@@ -124,6 +124,28 @@ export const PROVIDER_FIXTURES: ProviderFixture[] = [
     emptyResponse: NO_RATE
   },
   {
+    name: "AllRatesToday",
+    url: "https://allratestoday.com/api/compat/frankfurter/latest?base=USD",
+    // Real shape, trimmed: Frankfurter v1 body plus source/attribution fields.
+    success: {
+      amount: 1,
+      base: "USD",
+      date: "2026-12-11",
+      rates: { EUR: RATE },
+      source: "European Central Bank reference rates, served by AllRatesToday"
+    },
+    // Verified live: GET /latest?base=XYZ -> 400 {"error": "...", "message": "..."}.
+    handledError: {
+      http: 400,
+      payload: {
+        error: "Base currency XYZ is not in the ECB reference table",
+        message: "Base currency XYZ is not in the ECB reference table"
+      },
+      message: "Currency not found or not supported by AllRatesToday."
+    },
+    emptyResponse: NO_RATE
+  },
+  {
     name: "FloatRates",
     url: "https://www.floatrates.com/daily/USD.json",
     // Real shape, trimmed: keys are lower case, rates are strings.

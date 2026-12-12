@@ -28,7 +28,8 @@ const PROVIDERS = [
   // The free ExchangeRatesAPI.io plan is locked to a EUR base.
   ["ExchangeRatesAPIIO", process.env.EXCHANGERATESAPI_IO_KEY, "EUR"],
   ["Frankfurter", undefined, "USD"],
-  ["FloatRates", undefined, "USD"]
+  ["FloatRates", undefined, "USD"],
+  ["AllRatesToday", undefined, "USD"]
 ];
 
 describe.each(PROVIDERS)("%s", (name, key, from) => {

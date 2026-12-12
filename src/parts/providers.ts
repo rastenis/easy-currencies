@@ -325,6 +325,24 @@ export const providers: Providers = Object.assign(Object.create(null), {
       return asRecord(data)?.status as number | string | null;
     }
   },
+  AllRatesToday: {
+    // Keyless, ECB-sourced, Frankfurter-compatible response. Not part of the
+    // default keyless chain; used only when named. Like Frankfurter, no
+    // `symbols`, so an unsupported target is a plain miss.
+    endpoint: {
+      base: "https://allratestoday.com/api/compat/frankfurter/latest?base=",
+      single: "%FROM%"
+    },
+    key: undefined,
+    handler: function (data: unknown) {
+      return asRecord(data)?.rates as rateObject;
+    },
+    // Verified live: an unknown base returns 400 with {"error": ..., "message": ...}.
+    errors: { 400: "Currency not found or not supported by AllRatesToday." },
+    errorHandler: function (data: unknown) {
+      return asRecord(data)?.status as number | string | null;
+    }
+  },
   FloatRates: {
     // Keyless. The path segment is a currency code; the host accepts it in
     // upper case, so no case transform is needed.

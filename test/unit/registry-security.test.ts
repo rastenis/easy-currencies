@@ -72,6 +72,7 @@ describe("instance isolation", () => {
     expect(new Converter("ExchangeRateAPI").providers).toHaveLength(3);
     expect(new Converter("Frankfurter").providers).toHaveLength(3);
     expect(new Converter("Fixer", "k").providers).toHaveLength(4);
+    expect(new Converter("AllRatesToday").providers).toHaveLength(4);
   });
 });
 
