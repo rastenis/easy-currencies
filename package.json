@@ -68,5 +68,13 @@
     "typedoc": "^0.28.20",
     "typescript": "^5.4.5",
     "typescript-eslint": "^8.68.0"
+  },
+  "overrides": {
+    "@microsoft/api-extractor": {
+      "semver": "^7.8.6"
+    },
+    "@rushstack/node-core-library": {
+      "semver": "^7.8.6"
+    }
   }
 }
